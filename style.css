@@ -1,0 +1,166 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Kanit', sans-serif;
+    background-color: #fff5f5; /* สีพื้นหลังชมพูอ่อน */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* ห้ามสกอ */
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* จัดซองจดหมายให้อยู่ด้านล่าง */
+    align-items: center;
+    padding-bottom: 50px; /* เว้นระยะห่างจากขอบล่าง */
+}
+
+/* --- ซองจดหมาย --- */
+.envelope-box {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #ff9aa2;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 10;
+}
+
+.envelope-box:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #ff9aa2;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.front {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid #ff858d;
+    border-right: 150px solid #ff858d;
+    border-top: 100px solid transparent;
+    border-bottom: 100px solid #ff9aa2;
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+}
+
+/* เมื่อเปิดซอง */
+.envelope-box.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* --- ป๊อปอัพจดหมายเต็มจอ --- */
+.letter-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* พื้นหลังดำโปร่งแสง */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100; /* อยู่หน้าสุด */
+    opacity: 0; /* ซ่อนไว้ก่อน */
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.letter-popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-card {
+    position: relative;
+    background-color: #ffffff;
+    width: 90%; /* เกือบเต็มความกว้าง */
+    height: 90%; /* เกือบเต็มความสูง */
+    max-width: 600px; /* ไม่กว้างเกินไปบนจอคอม */
+    max-height: 800px; /* ไม่สูงเกินไป */
+    border-radius: 20px;
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: scale(0.7); /* เริ่มต้นด้วยขนาดเล็ก */
+    transition: transform 0.5s ease;
+}
+
+.letter-popup-overlay.show .letter-card {
+    transform: scale(1); /* ขยายขนาดขึ้นมา */
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+}
+
+.content {
+    text-align: center;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.content h1 {
+    color: #ff4d6d; /* สีชมพูเข้ม */
+    margin-bottom: 30px;
+}
+
+.content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+.highlight {
+    font-weight: 600;
+    margin-top: 30px !important;
+}
+
+.heart-pop {
+    font-size: 3rem;
+    margin-top: 30px;
+}
+
+/* --- คำใบ้ --- */
+.hint {
+    color: #ff858d;
+    font-size: 0.9rem;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
